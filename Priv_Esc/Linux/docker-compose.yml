@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  privesc-ssh:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: privesc-ubuntu-ssh-lab:latest
+    container_name: privesc-ssh-lab
+    hostname: privesc-lab
+    ports:
+      - "2222:22"
+    restart: unless-stopped
+    # Optional: uncomment if you want to persist data between container restarts
+    # volumes:
+    #   - ./data:/home/lowpriv
+    # Optional: add if you want to isolate the container in its own network
+    # networks:
+    #   - lab-net
+
+# networks:
+#   lab-net:
+#     driver: bridge

